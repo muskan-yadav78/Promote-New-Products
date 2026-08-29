@@ -1,0 +1,99 @@
+{
+  "name": "Promote New Products",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "b4cdfdfe-a9bd-452a-a592-4c4657635192",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "eb59ed8b-ef5b-4686-b866-4e5c1c7e655f",
+      "name": "Webhook",
+      "webhookId": "b4cdfdfe-a9bd-452a-a592-4c4657635192"
+    },
+    {
+      "parameters": {
+        "chatId": "5379781624",
+        "text": "=🛍️ NEW PRODUCT ALERT!  Product: {{ $json.body.title }} Category: {{ $json.body.product_type }} Brand: {{ $json.body.vendor }} Price: ₹{{ $json.body.variants[0].price }}  A new product has been added to the Shopify store.",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        128
+      ],
+      "id": "fd8b0bd3-84cb-4b10-a063-4875b7210d7e",
+      "name": "Send a text message",
+      "webhookId": "41c60acd-a263-4d24-94fa-703317317928",
+      "credentials": {
+        "telegramApi": {
+          "id": "WRfZtRzBM4E6T7Ht",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "muskanyadav7876@gmail.com",
+        "subject": "=🛍️ New Product Alert: {{ $json.body.title }}",
+        "message": "=<h2>🛍️ New Product Alert!</h2>  <p>A new product has been added to our Shopify store.</p>  <p><b>Product:</b> {{ $json.body.title }}</p>  <p><b>Category:</b> {{ $json.body.product_type }}</p>  <p><b>Brand:</b> {{ $json.body.vendor }}</p>  <p><b>Price:</b> ₹{{ $json.body.variants[0].price }}</p>  <p>Check out this new product in our store!</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        240,
+        -96
+      ],
+      "id": "e6fc914c-24f8-475e-ab1e-b27e90d274cd",
+      "name": "Send a message",
+      "webhookId": "36ecf12f-ff7a-45e0-b8b9-47c660ca1ccf",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "l1ALUC6wsSUOBN0A",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "db3442bc-3423-42a8-b037-ec17a487ffd6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f2bd5822c3875a3adfef36e413e3edb30e25eb2420da6df56b7686cde555ee82"
+  },
+  "nodeGroups": [],
+  "id": "RXFc1MLLwhGd2sDX",
+  "tags": []
+}
